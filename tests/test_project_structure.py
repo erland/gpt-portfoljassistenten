@@ -17,5 +17,5 @@ def test_sweden_provider_is_not_core_schema_name():
     assert cfg["project"]["id"] == "portfoljassistenten"
     assert cfg["model_robustness"]["level"] == "guided"
     assert cfg["runtime"]["chat_zip"]["enabled"] is True
-    assert cfg["runtime"]["custom_gpt"]["enabled"] is True
+    assert cfg["runtime"]["custom_gpt"]["enabled"] is False
     assert cfg["runtime"]["claude"]["enabled"] is True

@@ -1,3 +1,13 @@
+# Aktuell status – Portföljassistenten 1.1.0
+
+Migration från v1.0.0 till GPT-byggaren 1.7.1, 2026-12-28. Källprojekt och sex distributioner verifieras lokalt. Samtliga 18 ursprungliga steg kvarstår som klara; nästa steg är granskning i GitHub och manuell release v1.1.0 efter CI. Faktisk värdmiljö och webbåtkomst är inte verifierade.
+
+Se `docs/migration-1.1.0.md` för migrationsbeslut och `docs/runtime-parity-report.md` för statiska kontroller.
+
+---
+
+## Historisk utvecklingsstatus (v1.0.0)
+
 # Status
 
 ## Klart

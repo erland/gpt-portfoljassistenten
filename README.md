@@ -16,23 +16,27 @@ Projektet är byggt med en plattformsneutral kärna. Swedbank behandlas som den 
 Se `PROJECT.md` för projektkontraktet och `docs/development-plan.md` för utvecklingsplanen.
 
 
-## Utvecklingsstatus
+## Utvecklingsstatus – 1.1.0
 
-Steg 17 är klart. De tre aktiverade runtimes har verifierad parity mot canonical kontrakt och project hygiene passerar. Nästa steg är steg 18: CI, release och release readiness.
+De 18 ursprungliga utvecklingsstegen är slutförda. Migrerad till GPT-byggarens byggmotor 1.7.1 med sex jämställda distributioner: ChatGPT Chat, Claude Projects, Claude Skills, Claude Plugin, OpenCode och OpenAI Plugin. Custom GPT är ett historiskt mål och byggs inte längre.
 
-## Runtimevalidering
+Canonical instruktion och alla ursprungliga domänmoduler är bevarade. En sammanhållen Skill täcker samtliga fyra användarscenarier; inga nya externa runtimeverktyg krävs. Python-modulerna är referensimplementationer i källprojektet, inte obligatoriska runtimeverktyg.
 
-Efter build kan ChatGPT-runtimes valideras deterministiskt med:
+Se [migrationsrapporten](docs/migration-1.1.0.md) och [release readiness](docs/release-readiness.md). Värdmiljön måste stödja aktuell webbresearch och filinläsning; paketering är inte bevis på live-paritet.
 
-```bash
-python scripts/validate_chat_runtime.py --build-dir build/chat
-python scripts/validate_custom_gpt_runtime.py --build-dir build/custom-gpt
-python scripts/validate_claude_runtime.py --build-dir build/claude
-python scripts/runtime_parity.py --project-root . --check
-```
+## Bygg och verifiera
 
-Final project hygiene körs på rent källträd med:
+Med Python 3.12 och `pyyaml jsonschema pytest`:
 
 ```bash
+export PYTHONDONTWRITEBYTECODE=1
+python scripts/lint_gpt_project.py --project-root .
+python scripts/validate_model_robustness.py --project-root .
 python scripts/project_hygiene.py --project-root . --mode final
+python -m pytest -q -p no:cacheprovider
+python scripts/build_distributions.py --project-root . --version 1.1.0
+python scripts/validate_distributions.py --project-root .
+python scripts/release_readiness.py --project-root . --version 1.1.0 --check
 ```
+
+GitHub Release-taggen styr releaseversionen. Byggmotorns originalfiler från 1.7.1 finns versionsbundna i källträdet; ingen hämtning av latest/main behövs.

@@ -1,3 +1,5 @@
+> Historiskt valideringsunderlag från v1.0.0. Aktuell bygg- och valideringskedja: [README](../README.md) och [migration](migration-1.1.0.md). Custom GPT byggs inte längre; den gamla validatorn och dess tester bevaras för historiska paket.
+
 # ChatGPT Custom GPT-runtime – valideringskontrakt
 
 Custom GPT-distributionen är Builder-paketet för Portföljassistenten. Den ska kunna installeras genom att instruktionen kopieras till GPT Builder och Knowledge-filerna laddas upp utan att kärnbeteende går förlorat i kompileringen.

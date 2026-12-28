@@ -7,3 +7,5 @@
 - Historisk avkastning används som jämförelseunderlag men inte som ensam ranking- eller prognosregel.
 - Otydliga fondnamn/andelsklasser måste verifieras innan fondspecifika slutsatser kan göras.
 - V1 är analys- och beslutsstöd och ersätter inte reglerad personlig investeringsrådgivning.
+
+- 1.1.0: alla sex paket har statiska kontraktskontroller, inte körda slutanvändarflöden i respektive host. Webb och filåtkomst kräver kompatibel värdmiljö.

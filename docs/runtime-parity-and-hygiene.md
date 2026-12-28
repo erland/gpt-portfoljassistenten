@@ -1,10 +1,13 @@
 # Runtime parity och project hygiene
 
-Steg 17 validerar de tre aktiverade runtimes mot samma canonical kontrakt:
+I 1.1.0 valideras sex aktiverade runtimes mot samma canonical kontrakt:
 
 - `chatgpt_chat`
-- `chatgpt_custom`
 - `claude_project`
+- `claude_skills`
+- `claude_plugin`
+- `opencode`
+- `openai_plugin`
 
 Ingen runtime används som referensruntime. `scripts/runtime_parity.py` jämför i stället varje runtime mot canonical instruktion, runtimekontrakt och obligatoriskt Knowledge-stöd. Rapporten följer `schemas/runtime-parity.schema.json`.
 
@@ -28,10 +31,12 @@ Kodexekvering är `recommended`, inte ett obligatoriskt runtimekrav. Runtime-pak
 
 `scripts/project_hygiene.py --mode final` körs på canonical källträd före build. Genererade `build/` och `dist/` betraktas som regenererbara och ska inte behöva finnas i källträdet för att projektet ska vara komplett.
 
-Steg 17 producerar:
+Kontrollerna producerar:
 
 - `docs/runtime-parity-report.json`
 - `docs/runtime-parity-report.md`
 - `docs/project-hygiene-report.json`
 
 CI och release kör både final hygiene och runtime parity som blockerande kontroller.
+
+Kontrollen verifierar paketerat beteende och deklarerade krav, inte faktisk hostexekvering; webb- och filåtkomst måste provas i respektive host.

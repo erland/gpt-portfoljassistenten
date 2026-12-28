@@ -18,24 +18,26 @@ def _load_module():
     return module
 
 
-def _ensure_build():
-    build = ROOT / 'build' / 'claude'
+def _ensure_build(tmp_path):
+    project = tmp_path / "source"
+    shutil.copytree(ROOT, project, ignore=shutil.ignore_patterns("build","dist",".git","__pycache__",".pytest_cache"))
+    build = project / 'build' / 'claude'
     if not (build / 'MANIFEST.json').is_file():
         subprocess.run([
             sys.executable, 'scripts/build_distributions.py', '--project-root', '.', '--version', '0.0.0-claude-test'
-        ], cwd=ROOT, check=True, capture_output=True, text=True)
+        ], cwd=project, check=True, capture_output=True, text=True)
     return build
 
 
-def test_built_claude_runtime_passes_validator():
+def test_built_claude_runtime_passes_validator(tmp_path):
     module = _load_module()
-    build = _ensure_build()
+    build = _ensure_build(tmp_path)
     assert module.validate(build) == []
 
 
 def test_validator_rejects_missing_scenario_marker(tmp_path):
     module = _load_module()
-    source = _ensure_build()
+    source = _ensure_build(tmp_path)
     target = tmp_path / 'claude'
     shutil.copytree(source, target)
     p = target / 'project' / 'instructions.md'

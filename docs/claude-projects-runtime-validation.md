@@ -1,3 +1,5 @@
+> Historiskt valideringsunderlag från v1.0.0. Aktuell bygg- och valideringskedja: [README](../README.md) och [migration](migration-1.1.0.md).
+
 # Claude Projects-runtimevalidering
 
 Claude-distributionen är avsedd för **vanlig Claude Projects-användning**, inte Claude Code.
