@@ -8,19 +8,49 @@
     "chatgpt_chat": {
       "level": "full",
       "weighted_score": 98.9,
-      "release_recommendation": "publish"
+      "release_recommendation": "publish",
+      "notes": [
+        "Statisk kontraktsparitet, inte verifierad exekvering i värdmiljön. Webbåtkomst och filfunktioner måste provas i respektive host."
+      ]
     },
-    "chatgpt_custom": {
+    "claude_plugin": {
       "level": "full",
       "weighted_score": 98.9,
-      "release_recommendation": "publish"
+      "release_recommendation": "publish",
+      "notes": [
+        "Statisk kontraktsparitet, inte verifierad exekvering i värdmiljön. Webbåtkomst och filfunktioner måste provas i respektive host."
+      ]
     },
     "claude_project": {
       "level": "full",
       "weighted_score": 98.9,
       "release_recommendation": "publish",
       "notes": [
-        "Webb- och filfunktioner beror på aktuell Claude Projects-konfiguration; detta är dokumenterat i runtime-paketet."
+        "Statisk kontraktsparitet, inte verifierad exekvering i värdmiljön. Webbåtkomst och filfunktioner måste provas i respektive host."
+      ]
+    },
+    "claude_skills": {
+      "level": "full",
+      "weighted_score": 98.9,
+      "release_recommendation": "publish",
+      "notes": [
+        "Statisk kontraktsparitet, inte verifierad exekvering i värdmiljön. Webbåtkomst och filfunktioner måste provas i respektive host."
+      ]
+    },
+    "openai_plugin": {
+      "level": "full",
+      "weighted_score": 98.9,
+      "release_recommendation": "publish",
+      "notes": [
+        "Statisk kontraktsparitet, inte verifierad exekvering i värdmiljön. Webbåtkomst och filfunktioner måste provas i respektive host."
+      ]
+    },
+    "opencode": {
+      "level": "full",
+      "weighted_score": 98.9,
+      "release_recommendation": "publish",
+      "notes": [
+        "Statisk kontraktsparitet, inte verifierad exekvering i värdmiljön. Webbåtkomst och filfunktioner måste provas i respektive host."
       ]
     }
   },
@@ -34,10 +64,19 @@
         "chatgpt_chat": {
           "state": "equivalent"
         },
-        "chatgpt_custom": {
+        "claude_plugin": {
           "state": "equivalent"
         },
         "claude_project": {
+          "state": "equivalent"
+        },
+        "claude_skills": {
+          "state": "equivalent"
+        },
+        "openai_plugin": {
+          "state": "equivalent"
+        },
+        "opencode": {
           "state": "equivalent"
         }
       }
@@ -51,10 +90,19 @@
         "chatgpt_chat": {
           "state": "equivalent"
         },
-        "chatgpt_custom": {
+        "claude_plugin": {
           "state": "equivalent"
         },
         "claude_project": {
+          "state": "equivalent"
+        },
+        "claude_skills": {
+          "state": "equivalent"
+        },
+        "openai_plugin": {
+          "state": "equivalent"
+        },
+        "opencode": {
           "state": "equivalent"
         }
       }
@@ -68,10 +116,19 @@
         "chatgpt_chat": {
           "state": "equivalent"
         },
-        "chatgpt_custom": {
+        "claude_plugin": {
           "state": "equivalent"
         },
         "claude_project": {
+          "state": "equivalent"
+        },
+        "claude_skills": {
+          "state": "equivalent"
+        },
+        "openai_plugin": {
+          "state": "equivalent"
+        },
+        "opencode": {
           "state": "equivalent"
         }
       }
@@ -85,10 +142,19 @@
         "chatgpt_chat": {
           "state": "equivalent"
         },
-        "chatgpt_custom": {
+        "claude_plugin": {
           "state": "equivalent"
         },
         "claude_project": {
+          "state": "equivalent"
+        },
+        "claude_skills": {
+          "state": "equivalent"
+        },
+        "openai_plugin": {
+          "state": "equivalent"
+        },
+        "opencode": {
           "state": "equivalent"
         }
       }
@@ -102,10 +168,19 @@
         "chatgpt_chat": {
           "state": "equivalent"
         },
-        "chatgpt_custom": {
+        "claude_plugin": {
           "state": "equivalent"
         },
         "claude_project": {
+          "state": "equivalent"
+        },
+        "claude_skills": {
+          "state": "equivalent"
+        },
+        "openai_plugin": {
+          "state": "equivalent"
+        },
+        "opencode": {
           "state": "equivalent"
         }
       }
@@ -119,10 +194,19 @@
         "chatgpt_chat": {
           "state": "equivalent"
         },
-        "chatgpt_custom": {
+        "claude_plugin": {
           "state": "equivalent"
         },
         "claude_project": {
+          "state": "equivalent"
+        },
+        "claude_skills": {
+          "state": "equivalent"
+        },
+        "openai_plugin": {
+          "state": "equivalent"
+        },
+        "opencode": {
           "state": "equivalent"
         }
       }
@@ -136,10 +220,19 @@
         "chatgpt_chat": {
           "state": "equivalent"
         },
-        "chatgpt_custom": {
+        "claude_plugin": {
           "state": "equivalent"
         },
         "claude_project": {
+          "state": "equivalent"
+        },
+        "claude_skills": {
+          "state": "equivalent"
+        },
+        "openai_plugin": {
+          "state": "equivalent"
+        },
+        "opencode": {
           "state": "equivalent"
         }
       }
@@ -153,10 +246,19 @@
         "chatgpt_chat": {
           "state": "equivalent"
         },
-        "chatgpt_custom": {
+        "claude_plugin": {
           "state": "equivalent"
         },
         "claude_project": {
+          "state": "equivalent"
+        },
+        "claude_skills": {
+          "state": "equivalent"
+        },
+        "openai_plugin": {
+          "state": "equivalent"
+        },
+        "opencode": {
           "state": "equivalent"
         }
       }
@@ -170,10 +272,19 @@
         "chatgpt_chat": {
           "state": "equivalent"
         },
-        "chatgpt_custom": {
+        "claude_plugin": {
           "state": "equivalent"
         },
         "claude_project": {
+          "state": "equivalent"
+        },
+        "claude_skills": {
+          "state": "equivalent"
+        },
+        "openai_plugin": {
+          "state": "equivalent"
+        },
+        "opencode": {
           "state": "equivalent"
         }
       }
@@ -187,10 +298,19 @@
         "chatgpt_chat": {
           "state": "equivalent"
         },
-        "chatgpt_custom": {
+        "claude_plugin": {
           "state": "equivalent"
         },
         "claude_project": {
+          "state": "equivalent"
+        },
+        "claude_skills": {
+          "state": "equivalent"
+        },
+        "openai_plugin": {
+          "state": "equivalent"
+        },
+        "opencode": {
           "state": "equivalent"
         }
       }
@@ -204,10 +324,19 @@
         "chatgpt_chat": {
           "state": "equivalent"
         },
-        "chatgpt_custom": {
+        "claude_plugin": {
           "state": "equivalent"
         },
         "claude_project": {
+          "state": "equivalent"
+        },
+        "claude_skills": {
+          "state": "equivalent"
+        },
+        "openai_plugin": {
+          "state": "equivalent"
+        },
+        "opencode": {
           "state": "equivalent"
         }
       }
@@ -221,10 +350,19 @@
         "chatgpt_chat": {
           "state": "equivalent"
         },
-        "chatgpt_custom": {
+        "claude_plugin": {
           "state": "equivalent"
         },
         "claude_project": {
+          "state": "equivalent"
+        },
+        "claude_skills": {
+          "state": "equivalent"
+        },
+        "openai_plugin": {
+          "state": "equivalent"
+        },
+        "opencode": {
           "state": "equivalent"
         }
       }
@@ -238,10 +376,19 @@
         "chatgpt_chat": {
           "state": "equivalent"
         },
-        "chatgpt_custom": {
+        "claude_plugin": {
           "state": "equivalent"
         },
         "claude_project": {
+          "state": "equivalent"
+        },
+        "claude_skills": {
+          "state": "equivalent"
+        },
+        "openai_plugin": {
+          "state": "equivalent"
+        },
+        "opencode": {
           "state": "equivalent"
         }
       }
@@ -255,10 +402,19 @@
         "chatgpt_chat": {
           "state": "equivalent"
         },
-        "chatgpt_custom": {
+        "claude_plugin": {
           "state": "equivalent"
         },
         "claude_project": {
+          "state": "equivalent"
+        },
+        "claude_skills": {
+          "state": "equivalent"
+        },
+        "openai_plugin": {
+          "state": "equivalent"
+        },
+        "opencode": {
           "state": "equivalent"
         }
       }
@@ -272,10 +428,19 @@
         "chatgpt_chat": {
           "state": "equivalent"
         },
-        "chatgpt_custom": {
+        "claude_plugin": {
           "state": "equivalent"
         },
         "claude_project": {
+          "state": "equivalent"
+        },
+        "claude_skills": {
+          "state": "equivalent"
+        },
+        "openai_plugin": {
+          "state": "equivalent"
+        },
+        "opencode": {
           "state": "equivalent"
         }
       }
@@ -289,10 +454,19 @@
         "chatgpt_chat": {
           "state": "equivalent"
         },
-        "chatgpt_custom": {
+        "claude_plugin": {
           "state": "equivalent"
         },
         "claude_project": {
+          "state": "equivalent"
+        },
+        "claude_skills": {
+          "state": "equivalent"
+        },
+        "openai_plugin": {
+          "state": "equivalent"
+        },
+        "opencode": {
           "state": "equivalent"
         }
       }
@@ -304,14 +478,28 @@
       "criticality": "critical",
       "runtime_states": {
         "chatgpt_chat": {
-          "state": "equivalent"
+          "state": "equivalent",
+          "reason": "Kravet bevaras i paketerat kontrakt; faktisk webbåtkomst måste verifieras i värdmiljön."
         },
-        "chatgpt_custom": {
-          "state": "equivalent"
+        "claude_plugin": {
+          "state": "equivalent",
+          "reason": "Kravet bevaras i paketerat kontrakt; faktisk webbåtkomst måste verifieras i värdmiljön."
         },
         "claude_project": {
           "state": "equivalent",
-          "reason": "Equivalent när webbsökning är aktiverad i aktuell Claude-miljö; runtime-README dokumenterar beroendet."
+          "reason": "Kravet bevaras i paketerat kontrakt; faktisk webbåtkomst måste verifieras i värdmiljön."
+        },
+        "claude_skills": {
+          "state": "equivalent",
+          "reason": "Kravet bevaras i paketerat kontrakt; faktisk webbåtkomst måste verifieras i värdmiljön."
+        },
+        "openai_plugin": {
+          "state": "equivalent",
+          "reason": "Kravet bevaras i paketerat kontrakt; faktisk webbåtkomst måste verifieras i värdmiljön."
+        },
+        "opencode": {
+          "state": "equivalent",
+          "reason": "Kravet bevaras i paketerat kontrakt; faktisk webbåtkomst måste verifieras i värdmiljön."
         }
       }
     },
@@ -324,10 +512,19 @@
         "chatgpt_chat": {
           "state": "equivalent"
         },
-        "chatgpt_custom": {
+        "claude_plugin": {
           "state": "equivalent"
         },
         "claude_project": {
+          "state": "equivalent"
+        },
+        "claude_skills": {
+          "state": "equivalent"
+        },
+        "openai_plugin": {
+          "state": "equivalent"
+        },
+        "opencode": {
           "state": "equivalent"
         }
       }
@@ -341,10 +538,19 @@
         "chatgpt_chat": {
           "state": "equivalent"
         },
-        "chatgpt_custom": {
+        "claude_plugin": {
           "state": "equivalent"
         },
         "claude_project": {
+          "state": "equivalent"
+        },
+        "claude_skills": {
+          "state": "equivalent"
+        },
+        "openai_plugin": {
+          "state": "equivalent"
+        },
+        "opencode": {
           "state": "equivalent"
         }
       }
@@ -359,11 +565,23 @@
           "state": "reduced",
           "reason": "Rekommenderad för exakt matematik men exekveringsmotor är host-/kontoberoende och ingår inte i paketet."
         },
-        "chatgpt_custom": {
+        "claude_plugin": {
           "state": "reduced",
           "reason": "Rekommenderad för exakt matematik men exekveringsmotor är host-/kontoberoende och ingår inte i paketet."
         },
         "claude_project": {
+          "state": "reduced",
+          "reason": "Rekommenderad för exakt matematik men exekveringsmotor är host-/kontoberoende och ingår inte i paketet."
+        },
+        "claude_skills": {
+          "state": "reduced",
+          "reason": "Rekommenderad för exakt matematik men exekveringsmotor är host-/kontoberoende och ingår inte i paketet."
+        },
+        "openai_plugin": {
+          "state": "reduced",
+          "reason": "Rekommenderad för exakt matematik men exekveringsmotor är host-/kontoberoende och ingår inte i paketet."
+        },
+        "opencode": {
           "state": "reduced",
           "reason": "Rekommenderad för exakt matematik men exekveringsmotor är host-/kontoberoende och ingår inte i paketet."
         }
@@ -379,11 +597,23 @@
           "state": "reduced",
           "reason": "Analysen kan alltid levereras som Markdown; nedladdningsbar fil beror på hostens fil-/artifact-stöd."
         },
-        "chatgpt_custom": {
+        "claude_plugin": {
           "state": "reduced",
           "reason": "Analysen kan alltid levereras som Markdown; nedladdningsbar fil beror på hostens fil-/artifact-stöd."
         },
         "claude_project": {
+          "state": "reduced",
+          "reason": "Analysen kan alltid levereras som Markdown; nedladdningsbar fil beror på hostens fil-/artifact-stöd."
+        },
+        "claude_skills": {
+          "state": "reduced",
+          "reason": "Analysen kan alltid levereras som Markdown; nedladdningsbar fil beror på hostens fil-/artifact-stöd."
+        },
+        "openai_plugin": {
+          "state": "reduced",
+          "reason": "Analysen kan alltid levereras som Markdown; nedladdningsbar fil beror på hostens fil-/artifact-stöd."
+        },
+        "opencode": {
           "state": "reduced",
           "reason": "Analysen kan alltid levereras som Markdown; nedladdningsbar fil beror på hostens fil-/artifact-stöd."
         }
@@ -398,10 +628,19 @@
         "chatgpt_chat": {
           "state": "equivalent"
         },
-        "chatgpt_custom": {
+        "claude_plugin": {
           "state": "equivalent"
         },
         "claude_project": {
+          "state": "equivalent"
+        },
+        "claude_skills": {
+          "state": "equivalent"
+        },
+        "openai_plugin": {
+          "state": "equivalent"
+        },
+        "opencode": {
           "state": "equivalent"
         }
       }
@@ -416,11 +655,23 @@
           "state": "not_applicable",
           "reason": "Projektet deklarerar inga obligatoriska runtime-tools."
         },
-        "chatgpt_custom": {
+        "claude_plugin": {
           "state": "not_applicable",
           "reason": "Projektet deklarerar inga obligatoriska runtime-tools."
         },
         "claude_project": {
+          "state": "not_applicable",
+          "reason": "Projektet deklarerar inga obligatoriska runtime-tools."
+        },
+        "claude_skills": {
+          "state": "not_applicable",
+          "reason": "Projektet deklarerar inga obligatoriska runtime-tools."
+        },
+        "openai_plugin": {
+          "state": "not_applicable",
+          "reason": "Projektet deklarerar inga obligatoriska runtime-tools."
+        },
+        "opencode": {
           "state": "not_applicable",
           "reason": "Projektet deklarerar inga obligatoriska runtime-tools."
         }

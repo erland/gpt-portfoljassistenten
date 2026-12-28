@@ -337,6 +337,8 @@ Dessa ingår inte i v1-kärnan men arkitekturen ska möjliggöra dem:
 - automatiserad uppdatering av fonduniversum via API eller strukturerad källa när sådan är tillgänglig,
 - jämförelse mellan samma målportfölj hos flera banker.
 
-## Nästa rekommenderade steg
+## Migration 1.1.0 (2026-12-28)
 
-**Steg 1 – Skapa canonical projektgrund.** Detta blir första genomförandesteget och ska även skapa den första kompletta projekt-ZIP:en med denna plan som `docs/development-plan.md`.
+De ursprungliga steg 1–18 är historiska och genomförda. Steg 15 avser utfasad Custom GPT. Sex nya distributionsmål ersätter tidigare byggprofil. Se `docs/migration-1.1.0.md` för beslut, verifiering och begränsningar.
+
+**Nästa rekommenderade steg:** granska migrationsändringarna i GitHub, låt CI passera och skapa manuell release v1.1.0. Testa webb-/filåtkomst i önskade värdmiljöer innan de används för fondbeslut.

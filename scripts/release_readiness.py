@@ -26,7 +26,7 @@ def main():
     ap.add_argument('--check', action='store_true')
     args=ap.parse_args()
     root=Path(args.project_root).resolve(); version=args.version
-    gates={}; blockers=[]; warnings=[]
+    gates={}; blockers=[]; warnings=["Statisk paketvalidering; faktisk värdmiljö och webbåtkomst är inte verifierade."]
 
     # Pre-build quality gates run in a clean source snapshot so generated build/dist
     # directories in the real workspace cannot make release readiness fail spuriously.
@@ -41,17 +41,15 @@ def main():
     # Post-build gates run against the actual built artifacts.
     gate(gates,blockers,'distribution_validation',[sys.executable,'scripts/validate_distributions.py','--project-root','.'],root)
     gate(gates,blockers,'chat_runtime',[sys.executable,'scripts/validate_chat_runtime.py','--build-dir','build/chat'],root)
-    gate(gates,blockers,'custom_gpt_runtime',[sys.executable,'scripts/validate_custom_gpt_runtime.py','--build-dir','build/custom-gpt'],root)
+    gate(gates,blockers,'generated_delivery',[sys.executable,'scripts/validate_generated_delivery.py','--project-root','.','--version',version,'--require-current-targets'],root)
     gate(gates,blockers,'claude_runtime',[sys.executable,'scripts/validate_claude_runtime.py','--build-dir','build/claude'],root)
     gate(gates,blockers,'runtime_parity',[sys.executable,'scripts/runtime_parity.py','--project-root','.','--check'],root)
 
     cfg=load_yaml(root/'gpt-project.yaml'); pid=cfg['project']['id']
-    expected={
-      'project_zip': root/'dist'/f'{pid}-project.zip',
-      'chatgpt_chat': root/'dist'/f'{pid}-chat-{version}.zip',
-      'chatgpt_custom': root/'dist'/f'{pid}-custom-gpt-{version}.zip',
-      'claude_project': root/'dist'/f'{pid}-claude-{version}.zip',
-    }
+    expected={'project_zip': root/'dist'/f'{pid}-project-{version}.zip'}
+    for target in cfg['build_system']['runtime_targets'].values():
+        filename=target['filename_pattern'].replace('<project-id>',pid).replace('<version>',version)
+        expected[target['runtime_id']]=root/'dist'/filename
     distributions={}
     for key,path in expected.items():
         if path.exists() and path.stat().st_size>0: distributions[key]='ready'

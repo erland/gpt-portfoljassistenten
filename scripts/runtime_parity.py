@@ -18,18 +18,16 @@ RUNTIMES = {
         "contract": "assistant/runtime-contract.json",
         "knowledge": "knowledge",
     },
-    "chatgpt_custom": {
-        "build": "custom-gpt",
-        "instructions": "builder/instructions.md",
-        "contract": "builder/runtime-contract.json",
-        "knowledge": "builder/knowledge-package",
-    },
     "claude_project": {
         "build": "claude",
         "instructions": "project/instructions.md",
         "contract": "project/runtime-contract.json",
         "knowledge": "project/knowledge",
     },
+    "claude_skills": { "build": "claude-skills", "instructions": "skills/portfoljassistenten/SKILL.md", "contract": "runtime-contract.json", "knowledge": "skills/portfoljassistenten/references" },
+    "claude_plugin": { "build": "claude-plugin", "instructions": "skills/portfoljassistenten/SKILL.md", "contract": "runtime-contract.json", "knowledge": "skills/portfoljassistenten/references" },
+    "openai_plugin": { "build": "plugin", "instructions": "skills/portfoljassistenten/SKILL.md", "contract": "runtime-contract.json", "knowledge": "skills/portfoljassistenten/references" },
+    "opencode": { "build": "opencode", "instructions": "AGENTS.md", "contract": ".opencode/runtime-contract.json", "knowledge": "knowledge" },
 }
 
 SCENARIO_MARKERS = {
@@ -168,8 +166,8 @@ def build_report(root: Path) -> tuple[dict[str, Any], list[str]]:
                 level = (reqs.get(req_id) or {}).get("level")
                 ok = level == "required"
                 reason = None if ok else f"{req_id}.level={level!r}"
-                if ok and rid == "claude_project" and req_id == "web":
-                    reason = "Equivalent när webbsökning är aktiverad i aktuell Claude-miljö; runtime-README dokumenterar beroendet."
+                if ok and req_id == "web":
+                    reason = "Kravet bevaras i paketerat kontrakt; faktisk webbåtkomst måste verifieras i värdmiljön."
                 states[rid] = state("equivalent" if ok else "missing", reason)
         requirements.append(requirement("capability", req_id, title, criticality, states))
 
@@ -224,8 +222,7 @@ def build_report(root: Path) -> tuple[dict[str, Any], list[str]]:
         else:
             level = "not_viable"
             recommendation = "do_not_publish"
-        if rid == "claude_project":
-            notes.append("Webb- och filfunktioner beror på aktuell Claude Projects-konfiguration; detta är dokumenterat i runtime-paketet.")
+        notes.append("Statisk kontraktsparitet, inte verifierad exekvering i värdmiljön. Webbåtkomst och filfunktioner måste provas i respektive host.")
         runtimes[rid] = {
             "level": level,
             "weighted_score": score,
@@ -303,7 +300,7 @@ def markdown(report: dict[str, Any]) -> str:
     if missing:
         lines.append("Minst en parity-lucka finns och måste hanteras före release.")
     else:
-        lines.append("De tre aktiverade runtimes bevarar samma kritiska kärnbeteende. Skillnaderna är begränsade till optional/host-beroende funktioner och blockerar inte release.")
+        lines.append("De sex paketen bevarar kritiska canonical markörer och kontrakt. Verklig host-paritet är inte verifierad; webb- och filåtkomst måste provas i respektive miljö.")
     lines.append("")
     return "\n".join(lines)
 

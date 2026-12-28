@@ -1,3 +1,5 @@
+> Historiskt valideringsunderlag från v1.0.0. Aktuell bygg- och valideringskedja: [README](../README.md) och [migration](migration-1.1.0.md).
+
 # ChatGPT Chat-runtime – valideringskontrakt
 
 Chat-distributionen är v1:s portabla konversationspaket. Den ska kunna användas genom att ZIP-filen bifogas i en ChatGPT-konversation och anges som GPT-kontext.

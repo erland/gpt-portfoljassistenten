@@ -33,12 +33,13 @@ progress:
 state:
   overall: pass
   blocking_issues: []
-  warnings: []
+  warnings:
+  - Värdmiljöernas faktiska webb-/filåtkomst ej verifierad.
 next_step:
   recommended: null
-  title: Första release
-  reason: Alla 18 planerade utvecklingssteg är genomförda och release readiness är
-    automatiserad.
+  title: Granska migration och skapa release v1.1.0
+  reason: Lokala gates för källprojekt och sex distributioner passerade; GitHub CI
+    och hosttest återstår.
 resume:
   supported: true
   required_files:
@@ -47,8 +48,8 @@ resume:
   - docs/development-plan.md
   - STATUS.md
   - PROJECT.md
-  human_readable_status: Steg 18 är klart. Projektet är redo för första release när
-    det publiceras i GitHub.
+  human_readable_status: 'Migrerad till 1.1.0. Nästa steg: GitHub-granskning, CI och
+    manuell release.'
 validation:
   last_result: pass
 project_hygiene:

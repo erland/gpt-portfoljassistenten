@@ -29,6 +29,8 @@ Den provider-neutrala domänmodellen dokumenteras i `knowledge/portfolio-data-mo
 
 ## Aktuell status
 
+1.1.0 migrerar den ursprungliga v1.0.0-projektmodellen till GPT-byggaren 1.7.1. Sex paketerade peer-runtimes bygger samma canonical instruktion; hostfunktioner är inte live-verifierade. Steg 18 nedan avser historisk v1.0.0.
+
 Steg 18 är klart. Hela utvecklingsplanen är genomförd: CI, GitHub Release, versionering från release-tag och release-readiness-gate finns på plats och alla aktiverade runtimes ingår i releasebedömningen.
 
 

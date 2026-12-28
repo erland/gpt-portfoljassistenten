@@ -13,25 +13,37 @@ analysis:
     - runtime_id: chatgpt_chat
       suitability: high
       activate_by_default: true
-      reason: Stark matchning för uppladdade dokument, webbresearch och interaktiv
-        portföljdialog.
-    - runtime_id: chatgpt_custom
-      suitability: high
-      activate_by_default: true
-      reason: Lämplig för återanvändbar fond- och portföljassistent med webbfunktioner.
+      reason: Portabel canonical instruktion och kunskapskällor; aktuell webbåtkomst
+        och filstöd måste vara tillgängliga i värdmiljön.
     - runtime_id: claude_project
       suitability: high
       activate_by_default: true
-      reason: Lämplig peer-runtime för dokumentanalys och research.
+      reason: Portabel canonical instruktion och kunskapskällor; aktuell webbåtkomst
+        och filstöd måste vara tillgängliga i värdmiljön.
+    - runtime_id: claude_skills
+      suitability: medium
+      activate_by_default: true
+      reason: Portabel canonical instruktion och kunskapskällor; aktuell webbåtkomst
+        och filstöd måste vara tillgängliga i värdmiljön.
+    - runtime_id: claude_plugin
+      suitability: medium
+      activate_by_default: true
+      reason: Portabel canonical instruktion och kunskapskällor; aktuell webbåtkomst
+        och filstöd måste vara tillgängliga i värdmiljön.
     - runtime_id: opencode
-      suitability: low
-      activate_by_default: false
-      reason: Kodcentrerad workspace-runtime ger begränsat mervärde för v1:s slutanvändarflöden.
+      suitability: medium
+      activate_by_default: true
+      reason: Portabel canonical instruktion och kunskapskällor; aktuell webbåtkomst
+        och filstöd måste vara tillgängliga i värdmiljön.
     - runtime_id: openai_plugin
       suitability: medium
+      activate_by_default: true
+      reason: Portabel canonical instruktion och kunskapskällor; aktuell webbåtkomst
+        och filstöd måste vara tillgängliga i värdmiljön.
+    - runtime_id: chatgpt_custom
+      suitability: high
       activate_by_default: false
-      reason: Kan bli relevant senare för återanvändbara skills eller dataintegrationer
-        men behövs inte i v1.
+      reason: Historiskt distributionsmål; utfasat i GPT-byggaren 1.7.1.
 instructions:
   canonical: assistant/instructions.md
   core_contract:
@@ -235,7 +247,7 @@ runtime:
     enabled: true
     start_here_template: templates/START-HERE.chat.md.tpl
   custom_gpt:
-    enabled: true
+    enabled: false
     instruction:
       mode: compressed
       max_characters: 8000
@@ -256,58 +268,127 @@ runtime:
       runtime_contract: project/runtime-contract.json
     templates:
       readme: templates/README.claude.md.tpl
+    mode: claude_project
   opencode:
-    enabled: false
+    enabled: true
+    role: peer_distribution
+    mode: opencode_workspace
+    layout:
+      instructions: AGENTS.md
+      config: opencode.json
+      tools: .opencode/tools
+      runtime_scripts: scripts
+      runtime_contract: .opencode/runtime-contract.json
+      knowledge: knowledge
+    templates:
+      readme: templates/README.opencode.md.tpl
+    validation:
+      require_agents_md: true
+      require_runtime_contract: true
+    skills:
+      enabled: true
+      directory: .opencode/skills
   plugin:
-    enabled: false
+    enabled: true
+    role: peer_distribution
+    mode: openai_plugin
+    layout:
+      manifest_file: plugin.json
+      skills: skills
+      references: references
+      assets: assets
+      scripts: scripts
+    templates:
+      readme: templates/README.plugin.md.tpl
+    validation:
+      require_manifest: true
+      require_skill: true
+      require_skill_frontmatter: true
+  claude_plugin:
+    enabled: true
+    role: peer_distribution
+    mode: claude_plugin
+    templates:
+      readme: templates/README.claude-plugin.md.tpl
 runtime_parity:
   registered_runtimes:
   - chatgpt_chat
-  - chatgpt_custom
   - claude_project
+  - claude_skills
+  - claude_plugin
+  - opencode
+  - openai_plugin
 build:
+  deterministic: true
+  create_manifest: true
+  create_checksums: true
+  build_project_zip: true
   build_chat_zip: true
-  build_custom_gpt_zip: true
-  build_claude_zip: true
-  build_opencode_zip: false
-  build_plugin_zip: false
+  build_custom_gpt_zip: false
+  build_claude_project_zip: true
+  build_claude_skills_zip: true
+  build_claude_plugin_zip: true
+  build_opencode_zip: true
+  build_plugin_zip: true
+  direct_downloads_without_github: true
 build_system:
+  runtime_target_contract: 2
   targets:
   - project
   - chat
-  - custom-gpt
-  - claude
+  - claude_project
+  - claude_skills
+  - claude_plugin
+  - opencode
+  - plugin
   runtime_targets:
     chat:
       runtime_id: chatgpt_chat
       runtime_key: chat_zip
       builder: chat
-      filename_pattern: <project-id>-chat-<version>.zip
       artifact_type: chat_zip
-    custom-gpt:
-      runtime_id: chatgpt_custom
-      runtime_key: custom_gpt
-      builder: custom_gpt
-      filename_pattern: <project-id>-custom-gpt-<version>.zip
-      artifact_type: custom_gpt_zip
-    claude:
+      filename_pattern: <project-id>-chat-<version>.zip
+    claude_project:
       runtime_id: claude_project
       runtime_key: claude
       builder: claude
-      filename_pattern: <project-id>-claude-<version>.zip
-      artifact_type: claude_zip
+      artifact_type: claude_project_zip
+      filename_pattern: <project-id>-claude-project-<version>.zip
+    claude_skills:
+      runtime_id: claude_skills
+      runtime_key: claude
+      builder: claude_skills
+      artifact_type: claude_skills_zip
+      filename_pattern: <project-id>-claude-skills-<version>.zip
+    claude_plugin:
+      runtime_id: claude_plugin
+      runtime_key: claude_plugin
+      builder: claude_plugin
+      artifact_type: claude_plugin_zip
+      filename_pattern: <project-id>-claude-plugin-<version>.zip
     opencode:
       runtime_id: opencode
       runtime_key: opencode
       builder: opencode
-      filename_pattern: <project-id>-opencode-<version>.zip
       artifact_type: opencode_zip
+      filename_pattern: <project-id>-opencode-<version>.zip
     plugin:
       runtime_id: openai_plugin
       runtime_key: plugin
       builder: plugin
-      filename_pattern: <project-id>-plugin-<version>.zip
       artifact_type: plugin_zip
+      filename_pattern: <project-id>-plugin-<version>.zip
+  output_root: dist
+  working_root: build
+  deterministic_zip: true
+  manifest: true
+  checksums: sha256
+  project_zip_excludes:
+  - build/**
+  - dist/**
+  - .git/**
+  - '**/__pycache__/**'
+  - '**/.pytest_cache/**'
 testing:
   manifest: tests/test-manifest.yaml
   manifest_schema: schemas/test-manifest.schema.json
@@ -319,3 +400,24 @@ release:
   github:
     enabled: true
     workflow: .github/workflows/release.yml
+skills:
+  contract_version: 1
+  schema: schemas/skill-contract.schema.json
+  mode: explicit
+  definitions:
+  - id: portfoljassistenten
+    name: portfoljassistenten
+    description: Analysera och skapa fondportföljer, hitta eller ersätt fonder med
+      verifierad Swedbank ISK-tillgänglighet och risk- och källkontroller.
+    references:
+    - knowledge/existing-portfolio-analysis.md
+    - knowledge/fund-replacement.md
+    - knowledge/fund-search-and-comparison.md
+    - knowledge/investment-strategy-interpretation.md
+    - knowledge/look-through-portfolio-analysis.md
+    - knowledge/new-portfolio-construction.md
+    - knowledge/portfolio-data-model.md
+    - knowledge/source-evidence-rules.md
+    - knowledge/strategic-allocation-and-risk-dialogue.md
+    - knowledge/tactical-adjustment-engine.md
+    scripts: []
